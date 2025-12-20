@@ -16,23 +16,21 @@ body{
 }
 
 #marksheet{
-  page-break-inside: avoid;
+  page-break-after: auto;
 }
 
-table, tr, td, th{
-  page-break-inside: avoid !important;
+table{
+  page-break-inside: auto;
 }
 
 .marksheet-container{
-  max-width:800px;
-  width:95%;
-  margin:5px auto 20px;
-  border:3px solid #1a4b8c;
-  padding:15px;
-  background:#fff;
-  box-sizing:border-box;
-  font-weight:bold;
-  position:relative;
+  width: 190mm;              /* 🔑 EXACT A4 usable width */
+  margin: 0 auto;
+  border: 3px solid #1a4b8c;
+  padding: 8px;              /* 🔑 reduce padding */
+  background: #fff;
+  box-sizing: border-box;
+  font-weight: bold;
 }
 
 .watermark{
@@ -47,9 +45,9 @@ table, tr, td, th{
 
 .watermarks{
   position:absolute;
-  top:73%;
-  left:40%;
-  opacity:0.38;
+  top:72%;
+  left:44%;
+  opacity:0.2;
   z-index:0;
 }
 
@@ -324,14 +322,25 @@ if(data.name){
     "GPA: " + (fail?"0.00":(sum/totalC).toFixed(2));
 }
 
-document.getElementById("pdfBtn").onclick=()=>{
-  html2pdf().from(document.getElementById("marksheet")).set({
-    margin:2,
-    filename:`${data.name||"marksheet"}.pdf`,
-    html2canvas:{scale:3},
-    jsPDF:{unit:"mm",format:"a4"}
-  }).save();
+document.getElementById("pdfBtn").onclick = () => {
+  const element = document.getElementById("marksheet");
+
+  html2pdf().set({
+    margin: [3, 0, 2, 0], // ⬅️ removes TOP blank space
+    filename: `${data.name || "marksheet"}.pdf`,
+    html2canvas: {
+      scale: 3,
+      scrollY: 0,
+      useCORS: true
+    },
+    jsPDF: {
+      unit: "mm",
+      format: "a4",
+      orientation: "portrait"
+    }
+  }).from(element).save();
 };
+
 </script>
 
 </body>
