@@ -44,11 +44,16 @@ table{
 }
 
 .watermarks{
-  position:absolute;
-  top:72%;
-  left:44%;
-  opacity:0.2;
-  z-index:0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  font-weight: bold;
+  opacity: 0.15;
+  z-index: 0;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .header-flex{
@@ -345,3 +350,4 @@ document.getElementById("pdfBtn").onclick = () => {
 
 </body>
 </html>
+
