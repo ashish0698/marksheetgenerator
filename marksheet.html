@@ -15,22 +15,15 @@ body{
   background:#fff;
 }
 
-#marksheet{
-  page-break-after: auto;
-}
-
-table{
-  page-break-inside: auto;
-}
-
 .marksheet-container{
-  width: 190mm;              /* 🔑 EXACT A4 usable width */
-  margin: 0 auto;
-  border: 3px solid #1a4b8c;
-  padding: 8px;              /* 🔑 reduce padding */
-  background: #fff;
-  box-sizing: border-box;
-  font-weight: bold;
+  width:190mm;
+  margin:0 auto;
+  border:3px solid #1a4b8c;
+  padding:8px;
+  background:#fff;
+  box-sizing:border-box;
+  font-weight:bold;
+  position:relative;
 }
 
 .watermark{
@@ -44,16 +37,13 @@ table{
 }
 
 .watermarks{
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 14px;
-  font-weight: bold;
-  opacity: 0.19;
-  z-index: 0;
-  white-space: nowrap;
-  pointer-events: none;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:14px;
+  opacity:0.15;
+  z-index:0;
 }
 
 .header-flex{
@@ -120,10 +110,9 @@ table.main-table th{
   width:100%;
   border-collapse:collapse;
   font-size:12px;
-  text-align: center;
+  text-align:center;
 }
 
-.grade-table th,
 .grade-table td{
   border:1px solid black;
   padding:4px;
@@ -194,21 +183,21 @@ table.main-table th{
 
 <div class="grade-box">
   <div class="grade-section">
-    <h5 class="text-center" style="font-weight: bold; font-size: 13px;" >Grade For Full Marks - 75</h5>
+    <h5 class="text-center" style="font-size:13px; font-weight: bold;">Grade For Full Marks - 75</h5>
     <table class="grade-table">
       <tr><td>67.5 TO BELOW 75</td><td>A+</td><td>OUTSTANDING</td></tr>
-      <tr><td>60 TO BELOW 67.5</td><td>A</td><td>EXCELLENT</td</tr>
+      <tr><td>60 TO BELOW 67.5</td><td>A</td><td>EXCELLENT</td></tr>
       <tr><td>52.5 TO BELOW 60</td><td>B+</td><td>VERY-GOOD</td></tr>
       <tr><td>45 TO BELOW 52.5</td><td>B</td><td>GOOD</td></tr>
       <tr><td>37.5 TO BELOW 45</td><td>C+</td><td>SATISFACTORY</td></tr>
       <tr><td>30 TO BELOW 37.5</td><td>C</td><td>ACCEPTABLE</td></tr>
-      <tr><td>26.5 TO BELOW 30</td><td>D</td><td>BASIC</td></tr>
-      <tr><td>Below 26.5</td><td>NG</td><td>NON-GRADED</td></tr>
+      <tr><td>26.25 TO BELOW 30</td><td>D</td><td>BASIC</td></tr>
+      <tr><td>Below 26.25</td><td>NG</td><td>NON-GRADED</td></tr>
     </table>
   </div>
 
   <div class="grade-section">
-    <h5 class="text-center" style="font-weight: bold; font-size: 13px;">Grade For Full Marks - 50</h5>
+    <h5 class="text-center" style="font-size:13px; font-weight: bold;">Grade For Full Marks - 50</h5>
     <table class="grade-table">
       <tr><td>45 TO BELOW 50</td><td>A+</td><td>OUTSTANDING</td></tr>
       <tr><td>40 TO BELOW 45</td><td>A</td><td>EXCELLENT</td></tr>
@@ -220,9 +209,9 @@ table.main-table th{
       <tr><td>Below 17.5</td><td>NG</td><td>NON-GRADED</td></tr>
     </table>
   </div>
- </div>
+</div>
 
- <div class="sign-section">
+<div class="sign-section">
   <div class="sign-box">
     <div class="sign-line"></div>
     Class-Teacher
@@ -241,10 +230,10 @@ table.main-table th{
 
 <script>
 function calculateGrade(marks, full){
-  marks = Number(marks);
-  full = Number(full);
+  marks=Number(marks);
+  full=Number(full);
 
-  if(full===75){
+  if(full==75){
     if(marks>=67.5) return "A+";
     if(marks>=60) return "A";
     if(marks>=52.5) return "B+";
@@ -255,7 +244,7 @@ function calculateGrade(marks, full){
     return "NG";
   }
 
-  if(full===50){
+  if(full==50){
     if(marks>=45) return "A+";
     if(marks>=40) return "A";
     if(marks>=35) return "B+";
@@ -280,6 +269,7 @@ function calculateGP(marks, full){
     if(marks>=26.25) return 1.6;
     return 0;
   }
+
   if(full==50){
     if(marks>=45) return 4;
     if(marks>=40) return 3.6;
@@ -290,13 +280,19 @@ function calculateGP(marks, full){
     if(marks>=17.5) return 1.6;
     return 0;
   }
+
   return 0;
 }
 
-const data = JSON.parse(sessionStorage.getItem("marksheetData")||"{}");
+const data=JSON.parse(sessionStorage.getItem("marksheetData")||"{}");
+
+// Update the terminal text in header
+if(data.terminal){
+  document.querySelector('.header-subtitle').innerText = data.terminal + " TERMINAL GRADE-SHEET";
+}
 
 if(data.name){
-  document.getElementById("studentInfo").innerHTML = `
+  document.getElementById("studentInfo").innerHTML=`
     <p>Name: ${data.name}</p>
     <p>Class: ${data.classname}</p>
     <p>Roll: ${data.roll}</p>
@@ -309,6 +305,7 @@ if(data.name){
     let gp=calculateGP(s.marks,s.full);
     let grade=calculateGrade(s.marks,s.full);
     if(gp===0) fail=true;
+
     sum+=gp*Number(s.credit);
     totalC+=Number(s.credit);
 
@@ -323,34 +320,21 @@ if(data.name){
     </tr>`;
   });
 
-  document.getElementById("gpaBlock").innerText =
-    "GPA: " + (fail?"0.00":(sum/totalC).toFixed(2));
+  document.getElementById("gpaBlock").innerText=
+    "GPA: "+(fail?"0.00":(sum/totalC).toFixed(2));
 }
 
-document.getElementById("pdfBtn").onclick = () => {
-  const element = document.getElementById("marksheet");
+document.getElementById("pdfBtn").onclick=()=>{
+  const element=document.getElementById("marksheet");
 
   html2pdf().set({
-    margin: [3, 0, 2, 0], // ⬅️ removes TOP blank space
-    filename: `${data.name || "marksheet"}.pdf`,
-    html2canvas: {
-      scale: 3,
-      scrollY: 0,
-      useCORS: true
-    },
-    jsPDF: {
-      unit: "mm",
-      format: "a4",
-      orientation: "portrait"
-    }
+    margin:[3,0,2,0],
+    filename:`${data.name||"marksheet"}.pdf`,
+    html2canvas:{scale:3,scrollY:0,useCORS:true},
+    jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
   }).from(element).save();
 };
-
 </script>
 
 </body>
 </html>
-
-
-
-
